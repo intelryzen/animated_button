@@ -1,10 +1,12 @@
 name: example
 description: An example for Animated Button Widget.
+publish_to: 'none'
 
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.0
+  sdk: ^3.12.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
@@ -12,7 +14,10 @@ dependencies:
   animated_button:
     path: ../
   cupertino_icons: ^1.0.8
+  cupertino_ui: ^1.0.0
+  material_ui: ^1.0.0
 
 dev_dependencies:
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter

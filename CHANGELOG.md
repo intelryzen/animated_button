@@ -1,3 +1,7 @@
+## [1.0.0] - 31/December/2026
+* **BREAKING**: Migrates from `package:flutter/material.dart` to standalone `package:material_ui` (and `package:cupertino_ui` in example).
+  If your app has not migrated yet, see [Using migrated dependencies in an unmigrated app](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#using-migrated-dependencies-in-an-unmigrated-app).
+
 ## [0.3.1] - 16/March/2025
 * Update Sdk to sdk: ^3.5.0
 * [add] custom border radius

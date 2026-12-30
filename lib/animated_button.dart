@@ -1,7 +1,7 @@
-library animated_button;
+library;
 
-import 'package:flutter/material.dart';
 import 'package:gaimon/gaimon.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Using [ShadowDegree] with values [ShadowDegree.dark] or [ShadowDegree.light]
 /// to get a darker version of the used color.
@@ -22,7 +22,7 @@ class AnimatedButton extends StatefulWidget {
   final double minWidth;
 
   const AnimatedButton({
-    Key? key,
+    super.key,
     required this.child,
     required this.onPressed,
     this.height = 40,
@@ -35,10 +35,10 @@ class AnimatedButton extends StatefulWidget {
     this.shadowDegree = ShadowDegree.light,
     this.hasBorder = false,
     this.minWidth = 0,
-  }) : super(key: key);
+  });
 
   @override
-  _AnimatedButtonState createState() => _AnimatedButtonState();
+  State<AnimatedButton> createState() => _AnimatedButtonState();
 }
 
 class _AnimatedButtonState extends State<AnimatedButton> {
@@ -50,7 +50,7 @@ class _AnimatedButtonState extends State<AnimatedButton> {
 
   @override
   Widget build(BuildContext context) {
-    final double _height = widget.height - _shadowHeight;
+    final double height = widget.height - _shadowHeight;
     final bool isWidthInfinite = widget.width == double.infinity;
 
     final child = widget.width == null && widget.minWidth > 0
@@ -62,17 +62,31 @@ class _AnimatedButtonState extends State<AnimatedButton> {
 
     return GestureDetector(
       key: _buttonKey,
+      onLongPressEnd:
+          widget.enabled ? (details) => _onEnd(details.globalPosition) : null,
+      onLongPressCancel: widget.enabled
+          ? () {
+              setState(() {
+                _position = 4;
+              });
+            }
+          : null,
+      onTapDown: widget.enabled ? _pressed : null,
+      onTapUp: widget.enabled ? _onTapUp : null,
+      onPanUpdate: widget.enabled ? _onPanUpdate : null,
+      onPanEnd:
+          widget.enabled ? (details) => _onEnd(details.globalPosition) : null,
       // width here is required for centering the button in parent
       child: SizedBox(
         width: widget.width,
-        height: _height + _shadowHeight,
+        height: height + _shadowHeight,
         child: Stack(
           alignment: AlignmentDirectional.bottomCenter,
           children: <Widget>[
             // background shadow serves as drop shadow
             // width is necessary for bottom shadow
             Container(
-              height: _height,
+              height: height,
               width: widget.width,
               decoration: BoxDecoration(
                 color: widget.enabled
@@ -97,7 +111,7 @@ class _AnimatedButtonState extends State<AnimatedButton> {
               left: isWidthInfinite ? 0 : null,
               right: isWidthInfinite ? 0 : null,
               child: Container(
-                height: _height,
+                height: height,
                 width: widget.width,
                 decoration: BoxDecoration(
                   color: widget.enabled ? widget.color : widget.disabledColor,
@@ -118,20 +132,6 @@ class _AnimatedButtonState extends State<AnimatedButton> {
           ],
         ),
       ),
-      onLongPressEnd:
-          widget.enabled ? (details) => _onEnd(details.globalPosition) : null,
-      onLongPressCancel: widget.enabled
-          ? () {
-              setState(() {
-                _position = 4;
-              });
-            }
-          : null,
-      onTapDown: widget.enabled ? _pressed : null,
-      onTapUp: widget.enabled ? _onTapUp : null,
-      onPanUpdate: widget.enabled ? _onPanUpdate : null,
-      onPanEnd:
-          widget.enabled ? (details) => _onEnd(details.globalPosition) : null,
     );
   }
 

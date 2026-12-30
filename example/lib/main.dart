@@ -1,10 +1,12 @@
 import 'package:animated_button/animated_button.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -15,6 +17,8 @@ class MyApp extends StatelessWidget {
 }
 
 class Demo extends StatelessWidget {
+  const Demo({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -44,6 +48,11 @@ class Demo extends StatelessWidget {
             ),
             SizedBox(height: 24),
             AnimatedButton(
+              color: Colors.green,
+              onPressed: () {},
+              enabled: true,
+              shadowDegree: ShadowDegree.light,
+              duration: 400,
               child: Text(
                 'Slow animation',
                 style: TextStyle(
@@ -52,14 +61,14 @@ class Demo extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              color: Colors.green,
-              onPressed: () {},
-              enabled: true,
-              shadowDegree: ShadowDegree.light,
-              duration: 400,
             ),
             SizedBox(height: 24),
             AnimatedButton(
+              color: Colors.blue,
+              onPressed: () {},
+              enabled: true,
+              borderRadius: 25,
+              shadowDegree: ShadowDegree.light,
               child: Text(
                 'Custom Radius',
                 style: TextStyle(
@@ -68,14 +77,15 @@ class Demo extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              color: Colors.blue,
-              onPressed: () {},
-              enabled: true,
-              borderRadius: 25,
-              shadowDegree: ShadowDegree.light,
             ),
             SizedBox(height: 24),
             AnimatedButton(
+              onPressed: () {
+                debugPrint(
+                    'you won\'t see this message because button is disabled!');
+              },
+              color: Colors.green,
+              enabled: false,
               child: Text(
                 'I\'m disabled',
                 style: TextStyle(
@@ -84,15 +94,12 @@ class Demo extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              onPressed: () {
-                print(
-                    'you won\'t see this message because button is disabled!');
-              },
-              color: Colors.green,
-              enabled: false,
             ),
             SizedBox(height: 24),
             AnimatedButton(
+              onPressed: () {},
+              shadowDegree: ShadowDegree.light,
+              color: Colors.red,
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Row(
@@ -116,12 +123,14 @@ class Demo extends StatelessWidget {
                   ],
                 ),
               ),
-              onPressed: () {},
-              shadowDegree: ShadowDegree.light,
-              color: Colors.red,
             ),
             SizedBox(height: 24),
             AnimatedButton(
+              onPressed: () {},
+              color: Colors.amber,
+              disabledColor: Colors.amber,
+              enabled: false,
+              shadowDegree: ShadowDegree.light,
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Row(
@@ -147,11 +156,6 @@ class Demo extends StatelessWidget {
                   ],
                 ),
               ),
-              onPressed: () {},
-              color: Colors.amber,
-              disabledColor: Colors.amber,
-              enabled: false,
-              shadowDegree: ShadowDegree.light,
             )
           ],
         ),
